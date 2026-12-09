@@ -53,7 +53,7 @@ class ReleaseTests(unittest.TestCase):
 
     def test_checkpoint_skips_pretrained_backbone(self):
         for option in ("resume", "tuning"):
-            for size in ("m", "l", "x"):
+            for size in ("n", "s", "m", "l", "x"):
                 with self.subTest(option=option, size=size):
                     cfg = YAMLConfig(f"configs/tandem/tandem_{size}.yml",
                                      **{option: "checkpoint.pth"})

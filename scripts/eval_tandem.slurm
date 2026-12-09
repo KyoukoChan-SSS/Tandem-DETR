@@ -14,10 +14,10 @@
 
 set -euo pipefail
 
-SIZE="${SIZE:?set SIZE=m, l or x}"
+SIZE="${SIZE:?set SIZE=n, s, m, l or x}"
 case "${SIZE}" in
-    m|l|x) ;;
-    *) echo "SIZE must be m, l or x" >&2; exit 2 ;;
+    n|s|m|l|x) ;;
+    *) echo "SIZE must be n, s, m, l or x" >&2; exit 2 ;;
 esac
 CKPT="${CKPT:?set CKPT=/path/to/weights.pth}"
 REPO_DIR="${REPO_DIR:-${SLURM_SUBMIT_DIR:-$PWD}}"

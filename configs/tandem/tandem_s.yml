@@ -1,0 +1,51 @@
+# Tandem-DETR-S: HGNetv2-B0 backbone, D-FINE-S widths.
+# VisDrone val 800: AP 37.2 / AP50 58.4 / AP75 39.1 (13.50 M params).
+
+__include__: [
+  '../dataset/visdrone_detection.yml',
+  '../runtime.yml',
+  './include/tandem.yml',
+]
+
+output_dir: ./output/tandem_s
+
+HGNetv2_Stem:
+  name: 'B0'
+  use_lab: True
+
+TandemEncoder:
+  in_channels: [256, 64, 256, 512, 1024]   # [stem_proj, P2, P3, P4, P5]
+  hidden_dim: 256
+  dim_feedforward: 1024
+  depth_mult: 0.34
+  expansion: 0.5
+
+TandemTransformer:
+  feat_channels: [256, 256, 256, 256, 256]
+  hidden_dim: 256
+  num_layers: 3
+  reg_scale: 4
+
+optimizer:
+  type: AdamW
+  params:
+    -
+      params: '^(?=.*backbone)(?!.*norm|bn).*$'
+      lr: 0.00015
+    -
+      params: '^(?=.*backbone)(?=.*norm|bn).*$'
+      lr: 0.00015
+      weight_decay: 0.
+    -
+      params: '^(?=.*(?:encoder|decoder|stem_proj))(?=.*(?:norm|bn|bias)).*$'
+      weight_decay: 0.
+  lr: 0.0004
+  betas: [0.9, 0.999]
+  weight_decay: 0.000065
+
+train_dataloader:
+  total_batch_size: 4
+  num_workers: 12
+
+val_dataloader:
+  num_workers: 12

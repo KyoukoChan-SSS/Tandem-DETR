@@ -6,7 +6,7 @@
 #SBATCH --time=2-00:00:00
 #SBATCH --output=logs/%x_%j.log
 
-# Train Tandem-DETR-{M,L,X} on VisDrone at 800x800 (recipe fully in the config).
+# Train Tandem-DETR-{N,S,M,L,X} on VisDrone at 800x800 (recipe fully in the config).
 # Submit from the repository root, with your Python environment active and
 # `logs/` created; add the partition / account flags your cluster needs.
 #
@@ -19,10 +19,10 @@
 
 set -euo pipefail
 
-SIZE="${SIZE:?set SIZE=m, l or x}"
+SIZE="${SIZE:?set SIZE=n, s, m, l or x}"
 case "${SIZE}" in
-    m|l|x) ;;
-    *) echo "SIZE must be m, l or x" >&2; exit 2 ;;
+    n|s|m|l|x) ;;
+    *) echo "SIZE must be n, s, m, l or x" >&2; exit 2 ;;
 esac
 TAG="${TAG:-}"
 REPO_DIR="${REPO_DIR:-${SLURM_SUBMIT_DIR:-$PWD}}"
